@@ -1,0 +1,88 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent: #38bdf8;
+    --text: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background: radial-gradient(circle at top left, #1e293b, #0f172a);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+}
+
+.calculator-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mode-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(0,0,0,0.2);
+    padding: 5px;
+    border-radius: 15px;
+}
+
+.mode-selector button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 0.8rem;
+}
+
+.mode-selector button.active {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+}
+
+.display {
+    text-align: right;
+    margin-bottom: 25px;
+    padding: 10px;
+}
+
+#previous-op { height: 24px; color: #64748b; font-size: 0.9rem; }
+#current-val { font-size: 2.5rem; font-weight: 600; overflow-x: auto; }
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button.key {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 18px;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button.key:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+button.key:active { transform: scale(0.95); }
+button.op { color: var(--accent); font-weight: bold; }
+button.equal { background: var(--accent); grid-column: span 2; }

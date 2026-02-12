@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Multimode Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="mode-selector">
+            <button onclick="switchMode('standard')" id="btn-standard" class="active">Standar</button>
+            <button onclick="switchMode('scientific')" id="btn-scientific">Scientific</button>
+            <button onclick="switchMode('binary')" id="btn-binary">Biner</button>
+        </div>
+
+        <div class="display">
+            <div id="previous-op"></div>
+            <div id="current-val">0</div>
+        </div>
+
+        <div class="keypad" id="keypad">
+            </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
